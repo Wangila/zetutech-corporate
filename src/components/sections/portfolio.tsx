@@ -1,14 +1,14 @@
-import { ArrowRight, CircleDollarSign, ShieldCheck, type LucideIcon } from "lucide-react";
+import { ArrowRight, ArrowUpRight, BadgeCheck, Scale, type LucideIcon } from "lucide-react";
 import { BentoCard } from "@/components/ui/bento-card";
 import { ButtonLink } from "@/components/ui/button-link";
 import { Container } from "@/components/ui/container";
 import { Eyebrow } from "@/components/ui/eyebrow";
 import { SectionHeading } from "@/components/ui/section-heading";
-import { work, type FeatureIcon } from "@/content/site";
+import { independence, work, zetuaid, type FeatureIcon } from "@/content/site";
 
 const icons: Record<FeatureIcon, LucideIcon> = {
-  "shield-check": ShieldCheck,
-  "circle-dollar-sign": CircleDollarSign,
+  "badge-check": BadgeCheck,
+  scale: Scale,
 };
 
 export function Portfolio() {
@@ -35,6 +35,16 @@ export function Portfolio() {
                 {flagship.caseStudy.cta}
                 <ArrowRight className="size-4" aria-hidden />
               </ButtonLink>
+              <ButtonLink
+                href={zetuaid.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                variant="secondary"
+                className="w-full sm:w-fit"
+              >
+                {flagship.visit}
+                <ArrowUpRight className="size-4" aria-hidden />
+              </ButtonLink>
               <p className="flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-emerald-400">
                 <span className="size-2 rounded-full bg-emerald-400" aria-hidden />
                 {flagship.status}
@@ -56,6 +66,11 @@ export function Portfolio() {
               </BentoCard>
             );
           })}
+
+          <BentoCard className="col-span-full grid gap-3 md:grid-cols-[1fr_3fr] md:gap-8">
+            <h4 className="text-lg font-semibold tracking-tight">{independence.title}</h4>
+            <p className="text-sm leading-relaxed text-slate-400 md:text-base">{independence.body}</p>
+          </BentoCard>
         </div>
       </Container>
     </section>

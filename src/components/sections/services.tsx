@@ -3,9 +3,9 @@ import {
   ArrowRight,
   BrainCircuit,
   Check,
+  ClipboardCheck,
   Cloud,
   Compass,
-  Network,
   RefreshCw,
   type LucideIcon,
 } from "lucide-react";
@@ -18,7 +18,7 @@ const icons: Record<ServiceIcon, LucideIcon> = {
   cloud: Cloud,
   modernization: RefreshCw,
   ai: BrainCircuit,
-  marketplace: Network,
+  evaluation: ClipboardCheck,
   advisory: Compass,
 };
 

@@ -1,7 +1,7 @@
 import { ImageResponse } from "next/og";
 import { hero } from "@/content/site";
 
-export const alt = "ZetuTech LLC — Software Architecture & Advisory. Systems that scale. Decisions that hold.";
+export const alt = "ZetuTech LLC: Software Architecture & AI Safety Engineering. Systems that scale. AI you can trust.";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -65,7 +65,7 @@ export default function OpengraphImage() {
         </div>
 
         <div style={{ display: "flex", justifyContent: "space-between", fontSize: 24, color: "#94a3b8" }}>
-          <div>Cloud · Modernization · Agentic AI · Engineering Talent</div>
+          <div>AI Evaluation · Agentic AI · Cloud · Modernization</div>
           <div>Somerset, NJ</div>
         </div>
       </div>

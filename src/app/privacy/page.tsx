@@ -27,7 +27,7 @@ export default function PrivacyPage() {
           and to personal information we handle when you contact us, become a client, or apply to
           work with us as an engineer. Client project data processed during an engagement is governed
           by the written agreement with that client, not by this policy. Separate products operated by
-          ZetuTech, such as AssignNet, have their own privacy policies.
+          ZetuTech, such as ZetuAid, have their own privacy policies.
         </p>
       </LegalSection>
 

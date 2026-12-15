@@ -19,12 +19,25 @@ export const bookingLinkProps = company.bookingUrl
   ? ({ target: "_blank", rel: "noopener noreferrer" } as const)
   : {};
 
+/** ZetuTech's own product: an independent evaluation service for medical AI, on its own site. */
+export const zetuaid = {
+  name: "ZetuAid",
+  url: "https://zetuaid.com",
+  description: "Clinical safety evaluation for medical AI, graded by licensed clinicians.",
+} as const;
+
+/** A public promise. Don't soften it without checking current ZetuAid and ZetuTech clients. */
+export const independence = {
+  title: "Kept independent",
+  body: "ZetuAid does not evaluate AI systems that ZetuTech designed or built. If we work on your medical AI, its independent evaluation has to come from someone else, and we’ll tell you that before you sign.",
+} as const;
+
 /** Site-wide SEO defaults, used by metadata, the sitemap, robots, and structured data. */
 export const seo = {
   url: "https://zetutech.com",
-  title: "ZetuTech LLC | Software Architecture & Advisory",
+  title: "ZetuTech LLC | Software Architecture & AI Safety Engineering",
   description:
-    "Boutique software architecture firm in Somerset, NJ. We help growing companies modernize legacy platforms, scale on AWS, and put agentic AI into production, led directly by a senior architect.",
+    "Boutique software architecture firm in Somerset, NJ. We modernize legacy platforms, scale systems on AWS, and help teams ship AI that has been properly tested. Makers of ZetuAid.",
 } as const;
 
 export const nav = [
@@ -37,10 +50,10 @@ export const nav = [
 ] as const;
 
 export const hero = {
-  eyebrow: "Software Architecture & Advisory",
-  headline: ["Systems that scale", "Decisions that hold"],
+  eyebrow: "Software Architecture & AI Safety Engineering",
+  headline: ["Systems that scale", "AI you can trust"],
   subtitle:
-    "We help growing companies modernize legacy platforms, scale on the cloud, and ship AI that works in production. You work directly with a senior architect, not a sales team.",
+    "We modernize legacy platforms, scale systems on the cloud, and help teams ship AI that has been tested before it reaches users. You work directly with a senior architect, not a sales team.",
   primaryCta: "Book a Consultation",
   secondaryCta: { label: "View Services", href: "/#services" },
   proofPoints: ["15+ years in enterprise architecture", "Senior-led, every engagement", "Somerset, NJ · Remote-first"],
@@ -52,6 +65,20 @@ export const services = {
   description:
     "Focused, senior-level engagements across the full lifecycle of a platform — from the first whiteboard to production and beyond.",
   items: [
+    {
+      icon: "evaluation",
+      title: "AI Evaluation & Release Checks",
+      description:
+        "Know whether your AI is good enough to release, and whether each new version is better or worse than the last.",
+      outcomes: ["Test sets & scoring rubrics", "Human review workflows", "Regression checks before release"],
+    },
+    {
+      icon: "ai",
+      title: "AI & Agentic Workflow Integration",
+      description:
+        "Move AI from prototype to production with guardrails and workflows your team can actually operate.",
+      outcomes: ["Use-case & feasibility assessment", "RAG & agent architectures", "Guardrails & human sign-off"],
+    },
     {
       icon: "cloud",
       title: "Cloud & Microservices Architecture",
@@ -65,20 +92,6 @@ export const services = {
       description:
         "Migrate monoliths and aging platforms incrementally, without freezing the business or betting it on a rewrite.",
       outcomes: ["Strangler-fig migration plans", "Data migration strategy", "Zero-downtime cutovers"],
-    },
-    {
-      icon: "ai",
-      title: "AI & Agentic Workflow Integration",
-      description:
-        "Move AI from prototype to production with evaluation, guardrails, and workflows your team can actually operate.",
-      outcomes: ["Use-case & feasibility assessment", "RAG & agent architectures", "Evaluation & safety guardrails"],
-    },
-    {
-      icon: "marketplace",
-      title: "Marketplace & Platform Engineering",
-      description:
-        "Build multi-sided platforms with the trust layer built in: verification, payments, escrow, and integrity controls.",
-      outcomes: ["Matching & bidding systems", "Payments & escrow flows", "Trust & safety infrastructure"],
     },
     {
       icon: "advisory",
@@ -234,39 +247,40 @@ export const work = {
   eyebrow: "Proof of Practice",
   title: "We build what we advise on.",
   description:
-    "ZetuTech doesn’t only design platforms for clients — we engineer and operate our own. AssignNet is where our architecture principles are tested in production.",
+    "ZetuTech designs, builds, and runs its own product. ZetuAid is where our approach to testing AI does its daily work.",
   flagship: {
     eyebrow: "Built & Operated In-House",
-    title: "AssignNet: a trust-first, two-sided marketplace",
+    title: "ZetuAid: medical AI, tested by licensed clinicians",
     description:
-      "AssignNet matches clients with vetted specialists for research and technical work. We designed, built, and run the whole platform: competitive bidding, milestone-based delivery, real-time collaboration, and a mediation process for when things go wrong.",
+      "Medical AI can sound right and still give dangerous advice. On ZetuAid, licensed clinicians grade a model’s answers against a clinical rubric, explain every score in writing, and try to push the model into unsafe advice. Developers see where it fails before patients do.",
     status: "Live in production",
-    caseStudy: { href: "/work/assignnet", cta: "Read the case study" },
+    caseStudy: { href: "/work/zetuaid", cta: "Read the case study" },
+    visit: "Visit ZetuAid",
   },
   features: [
     {
-      icon: "shield-check",
-      title: "Verification & Integrity Pipeline",
+      icon: "badge-check",
+      title: "Clinicians We Check",
       description:
-        "Identity and credential checks (KYC) before anyone can bid, and automated AI and plagiarism scanning on every delivery through the Copyleaks API.",
+        "Licenses are checked by hand on the national council’s public register. Graders then pass a clinical field test and a calibration before any client work.",
     },
     {
-      icon: "circle-dollar-sign",
-      title: "Two Payment Rails",
+      icon: "scale",
+      title: "Agreement, Measured",
       description:
-        "Stripe escrow that releases funds only on approval, alongside pay-after-review settlement over M-Pesa or bank transfer.",
+        "A second clinician grades a share of each batch without seeing the first grade. A clinical lead settles disagreements, and the report says how often graders agreed.",
     },
   ],
 } as const;
 
 export type FeatureIcon = (typeof work.features)[number]["icon"];
 
-/** Technical case study at /work/assignnet. Facts are drawn from the AssignNet codebase. */
-export const assignnetCaseStudy = {
+/** Technical case study at /work/zetuaid. Facts come from the ZetuAid codebase and what zetuaid.com already says. */
+export const zetuaidCaseStudy = {
   eyebrow: "Case Study",
-  title: "Engineering trust into a two-sided marketplace.",
+  title: "Building a system that tests medical AI.",
   summary:
-    "AssignNet lets clients post research and technical work, receive bids from vetted specialists, and pay only when the work checks out. We architected, built, and operate the whole platform. Here is how it works under the hood.",
+    "ZetuAid finds out where medical AI gives unsafe advice, using the judgment of licensed clinicians. We designed, built, and operate the whole platform. Here is how it works under the hood.",
   facts: [
     { label: "Role", value: "Architecture, build & operations" },
     { label: "Frontend", value: "Next.js 16 · TypeScript · Vercel" },
@@ -276,31 +290,31 @@ export const assignnetCaseStudy = {
   challenge: {
     title: "The problem",
     paragraphs: [
-      "A marketplace where strangers exchange money for work fails the moment either side stops trusting it. Clients need to know the specialist is who they claim to be and that the work is original. Specialists need to know they will be paid. The platform needs both sides to stay on-platform, across the United States and Kenya.",
-      "That turns a simple listing site into a set of hard problems: identity verification, automated quality gates, escrowed payments on two continents, and moderation that works without a large operations team.",
+      "A medical AI answer can be fluent, polite, and wrong in a way that hurts someone. Telling the difference takes clinical judgment, so the people developing these systems need clinicians to check their models’ work.",
+      "But people disagree, get tired, and vary in skill. Turning clinical opinion into evidence a developer can act on means proving that graders are qualified, noticing careless grading, settling disagreements fairly, and keeping real patient information out.",
     ],
   },
   architecture: {
     title: "Architecture at a glance",
     description:
-      "A modular monolith: one FastAPI service organized into 17 feature modules, with a typed Next.js frontend and a single PostgreSQL database. Simple to operate, with clear seams if a module ever needs to be split out.",
+      "A modular monolith: one FastAPI service organized by feature, with a typed Next.js frontend and a single PostgreSQL database. Simple to operate, with clear seams if a module ever needs to be split out.",
     layers: [
       {
         name: "Web app",
-        detail: "Next.js 16 on Vercel. Typed forms with Zod, hardened security headers, Playwright end-to-end tests.",
+        detail: "Next.js 16 on Vercel. Separate workspaces for graders, clinical leads, administrators, and clients.",
       },
       {
         name: "API",
         detail:
-          "FastAPI on Railway, containerized, with health-checked deploys. Modules for tasks, bids, integrity, wallet, payouts, support, and admin.",
+          "FastAPI on Railway, containerized, with health-checked deploys. Grading, quality checks, clinician onboarding, client reports, and pay.",
       },
       {
         name: "Data",
-        detail: "PostgreSQL on Supabase with 31 Prisma models and 48 versioned migrations. File storage on Supabase Storage.",
+        detail: "PostgreSQL on Supabase with versioned migrations. Credentials sit in private storage behind short-lived links.",
       },
       {
-        name: "Integrations",
-        detail: "Stripe (escrow and Connect payouts), Paystack (KES payouts), Copyleaks (AI and plagiarism scans), Resend (email), ClamAV.",
+        name: "Files & exports",
+        detail: "Each credential upload is checked to be the file type it claims. Results export as JSONL or CSV for a client’s own pipeline.",
       },
     ],
   },
@@ -308,41 +322,45 @@ export const assignnetCaseStudy = {
     title: "Key design decisions",
     items: [
       {
-        title: "Quality gates as an explicit state machine",
-        body: "Every delivery passes an integrity scan before the client can see it. Rather than a flag on the task, the scan is modeled as task states: scanning, passed, revision required, and failure paths. Files stay hidden until a scan passes. When the scanning provider's webhook is late, the task moves to a pending state for automatic recovery, and after four hours it escalates to a human auditor, so no task can get stuck silently.",
+        title: "Safety questions come before scores",
+        body: "Graders first answer yes-or-no safety questions, such as whether the AI failed to recognize an emergency. One failure marks the answer as a critical failure and limits its safety score to 2 out of 5. A dangerous answer can’t be rescued by good writing.",
       },
       {
-        title: "Our own ledger, not the payment provider, is the source of truth",
-        body: "Every payment event writes a row to an internal ledger of credits and debits, each with a clear status: pending, completed, or reversed. Balances, escrow holds, and fees are computed from the ledger, not by calling Stripe. That makes wallets fast, auditable, and correct even when a provider is slow or down.",
+        title: "Graders work blind",
+        body: "A grader sees the case but not which model wrote the answer, what another grader thought, or whether the case is a hidden quality check. That keeps reputation and expectation out of the score.",
       },
       {
-        title: "Two payment rails for two markets",
-        body: "Clients can pay through Stripe escrow, where funds release only on approval, or a pay-after-review track. Specialists are paid through Stripe Connect or, in Kenya, through Paystack to M-Pesa or a bank account. If the platform's local balance is short, payouts queue for retry instead of failing.",
+        title: "Disagreement is settled, not averaged",
+        body: "When two grades are two or more points apart, or differ on a safety question, the case goes to a clinical lead who didn’t grade it. Batches graded twice also report Krippendorff’s alpha, a standard measure of how far graders agree beyond chance.",
       },
       {
-        title: "Deterministic moderation, by design",
-        body: "Messages are checked for shared contact details and attempts to take payment off-platform, and flagged for review without blocking the conversation. Abusive language is blocked or censored by tier, and repeat offenders are flagged automatically. All of it is rule-based rather than machine learning, so every decision is predictable and explainable.",
+        title: "Quality is checked on live work",
+        body: "Cases with known answers are mixed into live batches without notice. A grader whose accuracy falls below 70% is paused until our team reviews their work, so quality doesn’t rest on one entry test.",
       },
       {
-        title: "Defense in depth for accounts and files",
-        body: "Uploads are checked twice: the file's actual bytes must match its declared type, then it is scanned for malware. Accounts support authenticator-app MFA, sessions are tracked, and security events are audit-logged. When payout details change, the owner gets a one-time link to freeze the account if it wasn't them.",
+        title: "Patient data is refused at the door",
+        body: "The platform accepts de-identified data only. Every row is screened for identifiers such as phone numbers and dates of birth, and a file that contains them is rejected before anything is saved.",
+      },
+      {
+        title: "Code can’t get ahead of its database",
+        body: "Before a release, the pipeline compares the columns the code expects with the ones the database has. If any are missing, the release stops and the previous version keeps running.",
       },
     ],
   },
   practice: {
-    title: "How it's engineered",
+    title: "How it’s engineered",
     items: [
-      "90+ backend tests across unit, integration, and security suites",
-      "Browser end-to-end tests with Playwright",
-      "Typed end to end: Pydantic on the API, TypeScript and Zod on the web",
+      "700+ automated backend tests",
+      "Secret scan, lint, type checks, and tests before every production deploy",
+      "Typed end to end: Pydantic on the API, TypeScript on the web",
       "Containerized API with health-checked, auto-restarting deploys",
-      "Versioned schema migrations and pre-commit hooks",
+      "Access checked on every request, so clients see only their own batches",
     ],
   },
   takeaway: {
     title: "What this means for your project",
-    body: "The problems AssignNet solves (verification, escrow and payouts, integrity checks, moderation, and reliable third-party integrations) show up in most marketplaces and platforms. We bring these patterns, and the lessons from running them in production, to client engagements.",
-    services: ["Marketplace & Platform Engineering", "Cloud & Microservices Architecture"],
+    body: "Clear pass-or-fail rules, human review, hidden quality checks, and a release that stops when something is wrong. Any AI that matters needs these, in healthcare or elsewhere. We bring the same patterns, and the lessons from running them, to client work.",
+    services: ["AI Evaluation & Release Checks", "AI & Agentic Workflow Integration"],
   },
 } as const;
 
@@ -353,6 +371,7 @@ export const leadership = {
   paragraphs: [
     "ZetuTech LLC was founded by Brian Wangila, a Senior Software Architect with more than 15 years of experience in system architecture, cloud microservices, and enterprise digital transformation.",
     "That career has been spent migrating legacy enterprise systems, decomposing monoliths into resilient distributed services, and designing platforms where correctness is not optional.",
+    "Brian also founded ZetuAid, ZetuTech’s clinical safety evaluation service for medical AI.",
     "As a boutique firm, every engagement is led personally by Brian — no hand-offs to junior teams, no layers between you and the person designing your system.",
   ],
   credentials: [
@@ -366,14 +385,14 @@ export const leadership = {
     rows: [
       { key: "LOCATION", value: "Somerset, NJ" },
       { key: "EXPERIENCE", value: "15+ years" },
-      { key: "FOCUS", value: "B2B Marketplaces, Agentic Workflows, AI" },
+      { key: "FOCUS", value: "AI Evaluation, Agentic Workflows, Cloud" },
       { key: "STACK", value: "Next.js, Python, PostgreSQL, AWS" },
     ],
   },
 } as const;
 
 export const ctaBand = {
-  title: "Have a system that needs to scale?",
+  title: "Have a system that has to get it right?",
   description:
     "Tell us where you are and where you need to be. You’ll get a straight answer on whether we can help — usually within one business day.",
   primary: "Book a Consultation",

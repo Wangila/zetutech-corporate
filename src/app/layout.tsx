@@ -3,7 +3,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
-import { company, seo, services } from "@/content/site";
+import { company, seo, services, zetuaid } from "@/content/site";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -63,6 +63,12 @@ const organizationJsonLd = {
     name: "Brian Wangila",
     jobTitle: "Senior Software Architect",
     sameAs: [company.linkedinUrl],
+  },
+  subOrganization: {
+    "@type": "Organization",
+    name: zetuaid.name,
+    url: zetuaid.url,
+    description: zetuaid.description,
   },
   knowsAbout: services.items.map((item) => item.title),
 };
