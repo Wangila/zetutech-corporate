@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { ArrowRight, Landmark, Layers, type LucideIcon } from "lucide-react";
+import { ArrowRight, Layers, ShieldCheck, type LucideIcon } from "lucide-react";
 // Photo by X (@disruptxn) on Unsplash (Unsplash License): unsplash.com/photos/IgUR1iX0mqM
 import heroPhoto from "@/assets/hero-engineers.jpg";
 import { ButtonLink } from "@/components/ui/button-link";
@@ -65,9 +65,9 @@ export function Hero() {
           {/* One band spanning the text column (within the page margins) lifts the headline off the photo. */}
           {/* Each line needs ~10.4em (text, icon, band padding); below sm, size to the viewport so neither line wraps. */}
           <h1 className="mt-6 mb-8 rounded-[0.2em] bg-slate-900/70 px-[0.28em] pt-[0.14em] pb-[0.2em] text-[length:min(2.6rem,calc((100vw_-_3rem)/11))] leading-tight font-bold tracking-tight shadow-lg shadow-black/30 backdrop-blur-sm sm:text-5xl md:text-6xl lg:text-[2.6rem] xl:text-[3.25rem]">
-            {/* Icons stand in for full stops: layers for scale, pillars for decisions that hold. */}
+            {/* Icons stand in for full stops: layers for scale, a checked shield for AI that has been tested. */}
             <HeadlineLine text={hero.headline[0]} icon={Layers} />
-            <HeadlineLine text={hero.headline[1]} icon={Landmark} className="text-slate-500" />
+            <HeadlineLine text={hero.headline[1]} icon={ShieldCheck} className="text-slate-500" />
           </h1>
           <p className="mx-auto max-w-2xl text-lg leading-relaxed text-slate-400 md:text-xl lg:mx-0 lg:text-lg">
             {hero.subtitle}

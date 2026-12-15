@@ -2,7 +2,7 @@ import Link from "next/link";
 import { Wordmark } from "@/components/layout/site-header";
 import { Container } from "@/components/ui/container";
 import { LinkedInIcon } from "@/components/ui/linkedin-icon";
-import { company, footer, nav } from "@/content/site";
+import { company, footer, nav, zetuaid } from "@/content/site";
 
 export function SiteFooter() {
   return (
@@ -11,8 +11,8 @@ export function SiteFooter() {
         <div>
           <Wordmark />
           <p className="mt-4 max-w-xs text-sm leading-relaxed text-slate-400">
-            Boutique software architecture, advisory, and engineering talent. {company.shortLocation}, serving
-            clients remotely.
+            Boutique software architecture, AI engineering, and engineering talent. {company.shortLocation},
+            serving clients remotely.
           </p>
         </div>
         <nav aria-label="Footer" className="text-sm">
@@ -37,6 +37,16 @@ export function SiteFooter() {
                 </Link>
               </li>
             ))}
+            <li>
+              <a
+                href={zetuaid.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-slate-400 transition-colors hover:text-slate-50"
+              >
+                {zetuaid.name}
+              </a>
+            </li>
             <li>
               <a
                 href={company.linkedinUrl}

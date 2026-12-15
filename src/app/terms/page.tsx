@@ -76,7 +76,7 @@ export default function TermsPage() {
 
       <LegalSection number={6} title="Intellectual Property">
         <p>
-          The Site and its content, including text, diagrams, graphics, and the ZetuTech and AssignNet
+          The Site and its content, including text, diagrams, graphics, and the ZetuTech and ZetuAid
           names and marks, are owned by ZetuTech or its licensors and protected by law. You may view and
           share pages from the Site for your own non-commercial purposes, with attribution. Any other use
           requires our written permission. Photographs are used under their respective licenses.
@@ -85,7 +85,7 @@ export default function TermsPage() {
 
       <LegalSection number={7} title="Third-Party Links and Products">
         <p>
-          The Site may link to third-party websites and to separate ZetuTech products such as AssignNet.
+          The Site may link to third-party websites and to separate ZetuTech products such as ZetuAid.
           Those sites and products are governed by their own terms and privacy policies. We are not
           responsible for third-party content or practices.
         </p>

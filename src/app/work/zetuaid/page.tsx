@@ -1,22 +1,24 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowLeft, Check } from "lucide-react";
+import { ArrowLeft, ArrowUpRight, Check } from "lucide-react";
 import { CtaBand } from "@/components/sections/cta-band";
+import { ButtonLink } from "@/components/ui/button-link";
 import { Container } from "@/components/ui/container";
 import { Eyebrow } from "@/components/ui/eyebrow";
-import { assignnetCaseStudy as study } from "@/content/site";
+import { independence, work, zetuaid, zetuaidCaseStudy as study } from "@/content/site";
 
 export const metadata: Metadata = {
-  title: "AssignNet Case Study",
+  title: "ZetuAid Case Study",
   description:
-    "How ZetuTech architected, built, and operates AssignNet: integrity gates as a state machine, an internal payments ledger, Stripe and Paystack payout rails, and deterministic moderation.",
+    "How ZetuTech designed, built, and operates ZetuAid: safety questions before scores, blind grading by licensed clinicians, measured agreement, and hidden quality checks.",
+  alternates: { canonical: "/work/zetuaid" },
 };
 
 function SectionTitle({ children }: { children: React.ReactNode }) {
   return <h2 className="text-3xl font-bold tracking-tight md:text-4xl">{children}</h2>;
 }
 
-export default function AssignNetCaseStudyPage() {
+export default function ZetuAidCaseStudyPage() {
   return (
     <main id="main" className="flex-1">
       <div className="py-20 md:py-28">
@@ -33,6 +35,10 @@ export default function AssignNetCaseStudyPage() {
             <Eyebrow>{study.eyebrow}</Eyebrow>
             <h1 className="mt-4 text-4xl font-bold tracking-tight sm:text-5xl md:text-6xl">{study.title}</h1>
             <p className="mt-6 text-lg leading-relaxed text-slate-400">{study.summary}</p>
+            <ButtonLink href={zetuaid.url} target="_blank" rel="noopener noreferrer" className="mt-8 w-full sm:w-fit">
+              {work.flagship.visit}
+              <ArrowUpRight className="size-4" aria-hidden />
+            </ButtonLink>
           </header>
 
           <dl className="mt-12 grid grid-cols-1 gap-px overflow-hidden rounded-2xl border border-slate-800 bg-slate-800 sm:grid-cols-2 lg:grid-cols-4">
@@ -113,6 +119,11 @@ export default function AssignNetCaseStudyPage() {
                 ))}
               </ul>
             </div>
+          </section>
+
+          <section className="mt-6 rounded-2xl border border-slate-800 bg-slate-900 p-8">
+            <h2 className="text-2xl font-bold tracking-tight">{independence.title}</h2>
+            <p className="mt-4 max-w-3xl leading-relaxed text-slate-300">{independence.body}</p>
           </section>
         </Container>
       </div>
